@@ -1,372 +1,527 @@
-/* ══ NAVBAR SCROLL ══════════════════════════════════════════════════════════ */
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 50);
-    updateActiveNav();
-    toggleScrollTop();
-});
+/* ══════════════════════════════════════════════════════════════════════════
+   SHAHZAIB RAZZAQ — PORTFOLIO INTERACTIONS
+   Lightweight, dependency-free, GitHub Pages compatible.
+══════════════════════════════════════════════════════════════════════════ */
+(function () {
+    'use strict';
 
-/* ══ HAMBURGER ══════════════════════════════════════════════════════════════ */
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobile-menu');
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const prefersReduced = () => motionQuery.matches;
 
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    mobileMenu.classList.toggle('open');
-});
+    /* ══ LOADER ═════════════════════════════════════════════════════════════ */
+    const markLoaded = () => document.documentElement.classList.add('is-loaded');
+    if (document.readyState === 'complete') {
+        markLoaded();
+    } else {
+        window.addEventListener('load', markLoaded, { once: true });
+    }
+    // Fallback in case a slow third-party font keeps the load event waiting.
+    window.setTimeout(markLoaded, 2600);
 
-document.querySelectorAll('.mob-a, .mob-resume').forEach(a => {
-    a.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        mobileMenu.classList.remove('open');
-    });
-});
+    /* ══ HERO — TYPING NAME ANIMATION ════════════════════════════════════════ */
+    const heroNameEl = document.getElementById('heroName');
+    const heroCursorEl = document.getElementById('typeCursor');
+    const heroText = 'Shahzaib';
+    let heroTypingStarted = false;
 
-/* ══ ACTIVE NAV LINK ════════════════════════════════════════════════════════ */
-function updateActiveNav() {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-a');
-    let current = '';
-    sections.forEach(sec => {
-        if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
-    });
-    navLinks.forEach(a => {
-        a.classList.remove('active-nav');
-        if (a.getAttribute('href') === '#' + current) a.classList.add('active-nav');
-    });
-}
-
-/* ══ REVEAL ON SCROLL ═══════════════════════════════════════════════════════ */
-const reveals = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver(
-    (entries) => {
-        entries.forEach(e => {
-            if (e.isIntersecting) {
-                e.target.classList.add('active');
-                revealObserver.unobserve(e.target);
-            }
-        });
-    },
-    { threshold: 0.12 }
-);
-reveals.forEach(el => revealObserver.observe(el));
-
-/* ══ SCROLL TOP BUTTON ══════════════════════════════════════════════════════ */
-const scrollTopBtn = document.getElementById('scrollTop');
-function toggleScrollTop() {
-    if (scrollTopBtn) scrollTopBtn.style.opacity = window.scrollY > 400 ? '1' : '0';
-}
-if (scrollTopBtn) {
-    scrollTopBtn.style.opacity = '0';
-    scrollTopBtn.style.transition = 'opacity 0.3s';
-    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-}
-
-/* ══ HORIZONTAL SCROLL — PROJECTS ══════════════════════════════════════════
-   How it works:
-   1. A tall "spacer" div (#projects) holds the scroll height so the page
-      has enough room to scroll while the cards move horizontally.
-   2. The .projects-track is position:sticky so it stays on screen.
-   3. On scroll, we map the vertical scroll progress inside the section
-      to a horizontal translateX on the cards row.
-   4. Once all cards have scrolled past, normal page scroll resumes.
-═══════════════════════════════════════════════════════════════════════════ */
-(function initHorizontalScroll() {
-    const section = document.getElementById('projects');
-    const sticky = section.querySelector('.projects-sticky');
-    const track = section.querySelector('.projects-track');
-    const inner = section.querySelector('.projects-inner-h');
-
-    if (!section || !sticky || !track || !inner) return;
-
-    function setHeight() {
-        // Total horizontal distance the track needs to travel
-        const trackW = track.scrollWidth;
-        const viewW = window.innerWidth;
-        const scrollDist = Math.max(0, trackW - viewW + 40);
-        // const scrollDist = trackW - viewW + 120; 
-        // 120px padding buffer
-        // Give the section enough vertical height to drive that scroll
-        // section.style.height = (scrollDist + window.innerHeight + 500) + 'px';
-        const extraSpace = 500;
-        section.style.height = `${scrollDist + window.innerHeight + extraSpace}px`;
+    // Start empty so the static fallback name never flashes before typing.
+    if (heroNameEl && !prefersReduced()) {
+        heroNameEl.textContent = '';
     }
 
-    function onScroll() {
-        const rect = section.getBoundingClientRect();
-        const trackW = track.scrollWidth;
-        const viewW = window.innerWidth;
-        const scrollDist = Math.max(trackW - viewW, 0);
+    function startHeroTyping() {
+        if (heroTypingStarted || !heroNameEl) return;
+        heroTypingStarted = true;
 
-        // How far we've scrolled into the section (0 → scrollDist)
-        const progress = Math.min(Math.max(-rect.top, 0), scrollDist);
-        track.style.transform = `translateX(-${progress}px)`;
+        if (prefersReduced()) {
+            heroNameEl.textContent = heroText;
+            if (heroCursorEl) heroCursorEl.classList.add('hide');
+            return;
+        }
+
+        heroNameEl.textContent = '';
+        let index = 0;
+
+        // Wait for the "Hey, I'm" slide-in (0.8s) to finish, then start typing.
+        window.setTimeout(() => {
+            const typeInterval = window.setInterval(() => {
+                heroNameEl.textContent += heroText[index];
+                index += 1;
+
+                if (index === heroText.length) {
+                    window.clearInterval(typeInterval);
+                    // Keep the cursor blinking briefly, then hide it.
+                    window.setTimeout(() => {
+                        if (heroCursorEl) heroCursorEl.classList.add('hide');
+                    }, 1000);
+                }
+            }, 120);
+        }, 800);
     }
 
-    setHeight();
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => { setHeight(); onScroll(); });
-    onScroll();
-})();
-
-// here section additional
-document.addEventListener("DOMContentLoaded", () => {
-    const nameEl = document.getElementById("heroName");
-    const cursorEl = document.getElementById("typeCursor");
-    const text = "Shahzaib";
-    let i = 0;
-
-    // wait for the "Hey, I'm" slide-in to finish first (0.8s), then start typing
-    setTimeout(() => {
-        const typeInterval = setInterval(() => {
-            nameEl.textContent += text[i];
-            i++;
-            if (i === text.length) {
-                clearInterval(typeInterval);
-                // keep cursor blinking briefly, then hide it
-                setTimeout(() => {
-                    cursorEl.classList.add("hide");
-                }, 1000);
+    if (prefersReduced()) {
+        startHeroTyping();
+    } else {
+        // Hold the typing until the loader fades out so the reveal is visible.
+        const heroLoadWatch = window.setInterval(() => {
+            if (document.documentElement.classList.contains('is-loaded')) {
+                window.clearInterval(heroLoadWatch);
+                startHeroTyping();
             }
-        }, 120); // typing speed per letter
-    }, 800);
-});
+        }, 60);
+        window.setTimeout(() => {
+            window.clearInterval(heroLoadWatch);
+            startHeroTyping();
+        }, 3200);
+    }
 
-//additonal css fro the about me section 
+    /* ══ NAVBAR / MOBILE MENU ═══════════════════════════════════════════════ */
+    const navbar = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = Array.from(document.querySelectorAll('.nav-a'));
+    const mobileLinks = Array.from(document.querySelectorAll('.mob-a'));
 
-document.addEventListener("DOMContentLoaded", () => {
-    const target = document.querySelector(".about-points");
+    function setMenu(open) {
+        if (!hamburger || !mobileMenu) return;
+        hamburger.classList.toggle('active', open);
+        mobileMenu.classList.toggle('open', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+        hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+    }
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                target.classList.add("show");
-                observer.unobserve(target); // only animate once, ever
+    if (hamburger && mobileMenu) {
+        hamburger.addEventListener('click', () => {
+            setMenu(!mobileMenu.classList.contains('open'));
+        });
+
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setMenu(false));
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && mobileMenu.classList.contains('open')) {
+                setMenu(false);
+                hamburger.focus();
             }
         });
-    }, {
-        threshold: 0.2
-    });
 
-    observer.observe(target);
-});
-// additional js for timeline section 
-document.addEventListener("DOMContentLoaded", () => {
-    const track = document.querySelector(".timeline-track");
-    const line = document.querySelector(".timeline-line");
-    const events = document.querySelectorAll(".timeline-event");
+        document.addEventListener('click', (event) => {
+            if (!mobileMenu.classList.contains('open')) return;
+            if (mobileMenu.contains(event.target) || hamburger.contains(event.target)) return;
+            setMenu(false);
+        });
 
-    if (track && line) {
-        window.addEventListener("scroll", () => {
-            const rect = track.getBoundingClientRect();
-            const winH = window.innerHeight;
-
-            // How far we've scrolled into the track, 0 to 1
-            const start = winH * 0.8;   // line starts growing when track is 80% down the screen
-            const end = winH * 0.2;     // line finishes when track top nears 20% from top
-
-            let progress = (start - rect.top) / (start - end + rect.height);
-            progress = Math.max(0, Math.min(1, progress));
-
-            line.style.height = (progress * 100) + "%";
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 860) setMenu(false);
         });
     }
 
-    if (events.length > 0) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+    /* ══ ACTIVE NAV LINK ════════════════════════════════════════════════════ */
+    // The timeline has no navbar item of its own; keep "Skills" active through it.
+    const sectionAlias = { timeline: 'skills' };
+
+    function setActiveNav(sectionId) {
+        const targetId = sectionAlias[sectionId] || sectionId;
+
+        navLinks.forEach((link) => {
+            const isActive = link.getAttribute('href') === '#' + targetId;
+            link.classList.toggle('active-nav', isActive);
+            if (isActive) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+
+        mobileLinks.forEach((link) => {
+            const isActive = link.getAttribute('href') === '#' + targetId;
+            link.classList.toggle('active-nav', isActive);
+            if (isActive) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+
+    if (sections.length) {
+        if ('IntersectionObserver' in window) {
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) setActiveNav(entry.target.id);
+                });
+            }, {
+                rootMargin: '-42% 0px -52% 0px',
+                threshold: 0
+            });
+
+            sections.forEach((section) => navObserver.observe(section));
+        } else {
+            // Very old browsers: simple scroll-position fallback.
+            const updateActiveFallback = () => {
+                let current = 'home';
+                sections.forEach((section) => {
+                    if (window.scrollY >= section.offsetTop - 160) current = section.id;
+                });
+                setActiveNav(current);
+            };
+            window.addEventListener('scroll', updateActiveFallback, { passive: true });
+            updateActiveFallback();
+        }
+    }
+
+    // Ensure a sensible initial state before the observer fires.
+    setActiveNav('home');
+
+    /* ══ SCROLL-TRIGGERED REVEALS ═══════════════════════════════════════════ */
+    const revealElements = Array.from(document.querySelectorAll('.reveal'));
+
+    // Stagger cards inside groups marked with data-stagger (skills grid).
+    document.querySelectorAll('[data-stagger]').forEach((group) => {
+        const items = Array.from(group.children).filter((child) => child.classList.contains('reveal'));
+        items.forEach((item, index) => {
+            item.style.setProperty('--reveal-delay', Math.min(index * 70, 420) + 'ms');
+        });
+    });
+
+    if (prefersReduced() || !('IntersectionObserver' in window)) {
+        revealElements.forEach((element) => element.classList.add('active'));
+    } else {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add("in-view");
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
                 }
             });
         }, {
-            threshold: 0.3
+            threshold: 0.12,
+            rootMargin: '0px 0px -8% 0px'
         });
 
-        events.forEach(event => observer.observe(event));
-    }
-});
-// project section js  
-document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".proj-card").forEach(card => {
-        const images = card.querySelectorAll(".proj-img");
-        const dots = card.querySelectorAll(".proj-dots .dot");
-        const prevBtn = card.querySelector(".proj-nav.prev");
-        const nextBtn = card.querySelector(".proj-nav.next");
-        const counter = card.querySelector(".proj-counter");
-
-        if (images.length <= 1) return; // no carousel needed for single-image cards
-
-        let current = 0;
-
-        function goTo(index) {
-            images[current].classList.remove("active");
-            dots[current]?.classList.remove("active");
-            current = (index + images.length) % images.length;
-            images[current].classList.add("active");
-            dots[current]?.classList.add("active");
-            if (counter) counter.textContent = `${current + 1} / ${images.length}`;
-        }
-
-        prevBtn?.addEventListener("click", (e) => {
-            e.stopPropagation();
-            goTo(current - 1);
-        });
-
-        nextBtn?.addEventListener("click", (e) => {
-            e.stopPropagation();
-            goTo(current + 1);
-        });
-
-        dots.forEach((dot, i) => {
-            dot.addEventListener("click", (e) => {
-                e.stopPropagation();
-                goTo(i);
-            });
-        });
-    });
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".proj-card").forEach(card => {
-        const images = card.querySelectorAll(".proj-img-wrap .proj-img");
-        const dots = card.querySelectorAll(".proj-dots .dot");
-        const prevBtn = card.querySelector(".proj-nav.prev");
-        const nextBtn = card.querySelector(".proj-nav.next");
-        const counter = card.querySelector(".proj-counter");
-
-        if (images.length <= 1) return; // skip cards without a carousel (e.g. Coming Soon)
-
-        let current = 0;
-
-        function goTo(index) {
-            images[current].classList.remove("active");
-            dots[current]?.classList.remove("active");
-            current = (index + images.length) % images.length;
-            images[current].classList.add("active");
-            dots[current]?.classList.add("active");
-            if (counter) counter.textContent = `${current + 1} / ${images.length}`;
-        }
-
-        prevBtn?.addEventListener("click", (e) => {
-            e.stopPropagation();
-            goTo(current - 1);
-        });
-
-        nextBtn?.addEventListener("click", (e) => {
-            e.stopPropagation();
-            goTo(current + 1);
-        });
-
-        dots.forEach((dot, i) => {
-            dot.addEventListener("click", (e) => {
-                e.stopPropagation();
-                goTo(i);
-            });
-        });
-    });
-});
-
-
-
-
-/* ══ HORIZONTAL SCROLL — PROJECTS ══════════════════════════════════════════
-   How it works:
-   1. A tall "spacer" div (#projects) holds the scroll height so the page
-      has enough room to scroll while the cards move horizontally.
-   2. The .projects-track is position:sticky so it stays on screen.
-   3. On scroll, we map the vertical scroll progress inside the section
-      to a horizontal translateX on the cards row.
-   4. Once all cards have scrolled past, normal page scroll resumes.
-
-   IMPORTANT: setHeight() sets the height with `!important` via
-   setProperty(), so it always wins over any CSS rule (including
-   `#projects { height: 300vh !important }` on mobile) — the JS-computed
-   value is the only source of truth for this section's height, on every
-   screen size, no matter how many project cards exist.
-═══════════════════════════════════════════════════════════════════════════ */
-(function initHorizontalScroll() {
-    const section = document.getElementById('projects');
-    const sticky = section.querySelector('.projects-sticky');
-    const track = section.querySelector('.projects-track');
-    const inner = section.querySelector('.projects-inner-h');
-
-    if (!section || !sticky || !track || !inner) return;
-
-    function setHeight() {
-        // Total horizontal distance the track needs to travel
-        const trackW = track.scrollWidth;
-        const viewW = window.innerWidth;
-        const scrollDist = Math.max(0, trackW - viewW + 40);
-        const extraSpace = 500;
-        const totalHeight = scrollDist + window.innerHeight + extraSpace;
-
-        // Use setProperty with 'important' so this always beats any CSS
-        // rule that also uses !important (e.g. a mobile media query) —
-        // this JS-computed value is guaranteed to win, on every screen size.
-        section.style.setProperty('height', `${totalHeight}px`, 'important');
+        revealElements.forEach((element) => revealObserver.observe(element));
     }
 
+    /* ══ TIMELINE ═══════════════════════════════════════════════════════════ */
+    const timelineTrack = document.querySelector('.timeline-track');
+    const timelineEvents = Array.from(document.querySelectorAll('.timeline-event'));
+
+    if (timelineEvents.length) {
+        if (prefersReduced() || !('IntersectionObserver' in window)) {
+            timelineEvents.forEach((event) => event.classList.add('in-view'));
+        } else {
+            const timelineObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.22,
+                rootMargin: '0px 0px -6% 0px'
+            });
+
+            timelineEvents.forEach((event) => timelineObserver.observe(event));
+        }
+    }
+
+    function updateTimeline() {
+        if (!timelineTrack) return;
+
+        if (prefersReduced()) {
+            timelineTrack.style.setProperty('--timeline-progress', '1');
+            return;
+        }
+
+        const rect = timelineTrack.getBoundingClientRect();
+        const viewportH = window.innerHeight;
+
+        // Skip work when the timeline is far outside the viewport.
+        if (rect.bottom < -160 || rect.top > viewportH + 160) return;
+
+        const start = viewportH * 0.82;
+        const end = viewportH * 0.22;
+        const denominator = (start - end) + rect.height;
+        let progress = (start - rect.top) / denominator;
+        progress = Math.max(0, Math.min(1, progress));
+
+        timelineTrack.style.setProperty('--timeline-progress', progress.toFixed(3));
+    }
+
+    /* ══ SCROLL TOP / NAVBAR STATE ══════════════════════════════════════════ */
+    const scrollTopBtn = document.getElementById('scrollTop');
+
+    if (scrollTopBtn) {
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: prefersReduced() ? 'auto' : 'smooth' });
+        });
+    }
+
+    function updateScrollUI() {
+        const y = window.scrollY;
+
+        if (navbar) navbar.classList.toggle('scrolled', y > 40);
+        if (scrollTopBtn) scrollTopBtn.classList.toggle('visible', y > 500);
+
+        updateTimeline();
+    }
+
+    let scrollTicking = false;
     function onScroll() {
-        const rect = section.getBoundingClientRect();
-        const trackW = track.scrollWidth;
-        const viewW = window.innerWidth;
-        const scrollDist = Math.max(trackW - viewW, 0);
-
-        // How far we've scrolled into the section (0 → scrollDist)
-        const progress = Math.min(Math.max(-rect.top, 0), scrollDist);
-        track.style.transform = `translateX(-${progress}px)`;
-    }
-
-    function recalcAll() {
-        setHeight();
-        onScroll();
-    }
-
-    // Initial calculation
-    recalcAll();
-
-    // Recalculate once everything (including images) has actually loaded —
-    // card widths can change as images render in, which throws off the
-    // scrollWidth measurement if we only measure once on DOMContentLoaded.
-    window.addEventListener('load', recalcAll);
-
-    // Recalculate specifically once every image inside the track has
-    // loaded, in case some load slowly after the window 'load' event.
-    const images = track.querySelectorAll('img, .proj-img');
-    let pending = images.length;
-    if (pending > 0) {
-        images.forEach((img) => {
-            if (img.tagName === 'IMG' && !img.complete) {
-                img.addEventListener('load', () => {
-                    pending -= 1;
-                    recalcAll();
-                });
-                img.addEventListener('error', () => {
-                    pending -= 1;
-                });
-            }
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+            updateScrollUI();
+            scrollTicking = false;
         });
-    }
-
-    // Recalculate on resize/orientation change (debounced slightly via rAF)
-    let resizeQueued = false;
-    window.addEventListener('resize', () => {
-        if (resizeQueued) return;
-        resizeQueued = true;
-        requestAnimationFrame(() => {
-            recalcAll();
-            resizeQueued = false;
-        });
-    });
-
-    // ResizeObserver catches cases plain resize misses — e.g. the track's
-    // own content width changing (fonts finishing load, dynamic content).
-    if (typeof ResizeObserver !== 'undefined') {
-        const ro = new ResizeObserver(() => recalcAll());
-        ro.observe(track);
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateScrollUI();
+
+    /* ══ PROJECT SCREENSHOT CAROUSELS ═══════════════════════════════════════ */
+    document.querySelectorAll('.proj-card').forEach((card) => {
+        const images = Array.from(card.querySelectorAll('.proj-img-wrap .proj-img'));
+        if (!images.length) return;
+
+        const dotsWrap = card.querySelector('.proj-dots');
+        const counter = card.querySelector('.proj-counter');
+        const prevBtn = card.querySelector('.proj-nav.prev');
+        const nextBtn = card.querySelector('.proj-nav.next');
+
+        let current = 0;
+        const dots = [];
+
+        function loadImage(index) {
+            const image = images[index];
+            if (!image) return;
+            const bg = image.dataset.bg;
+            if (bg && !image.style.backgroundImage) {
+                image.style.backgroundImage = "url('" + bg + "')";
+            }
+        }
+
+        images.forEach((image, index) => {
+            image.setAttribute('aria-hidden', index === 0 ? 'false' : 'true');
+
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.setAttribute('role', 'tab');
+            dot.setAttribute('aria-label', 'Show screenshot ' + (index + 1) + ' of ' + images.length);
+            dot.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+            dot.addEventListener('click', (event) => {
+                event.stopPropagation();
+                goTo(index);
+            });
+
+            if (dotsWrap) dotsWrap.appendChild(dot);
+            dots.push(dot);
+        });
+
+        dots[0]?.classList.add('active');
+
+        function goTo(index) {
+            const next = (index + images.length) % images.length;
+            if (next === current) return;
+
+            loadImage(next);
+
+            images[current].classList.remove('active');
+            images[current].setAttribute('aria-hidden', 'true');
+            dots[current]?.classList.remove('active');
+            dots[current]?.setAttribute('aria-selected', 'false');
+
+            current = next;
+
+            images[current].classList.add('active');
+            images[current].setAttribute('aria-hidden', 'false');
+            dots[current]?.classList.add('active');
+            dots[current]?.setAttribute('aria-selected', 'true');
+
+            if (counter) counter.textContent = (current + 1) + ' / ' + images.length;
+        }
+
+        if (counter) counter.textContent = '1 / ' + images.length;
+
+        prevBtn?.addEventListener('click', (event) => {
+            event.stopPropagation();
+            goTo(current - 1);
+        });
+
+        nextBtn?.addEventListener('click', (event) => {
+            event.stopPropagation();
+            goTo(current + 1);
+        });
+
+        // Lazy-load the remaining screenshots when the card approaches the viewport.
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    images.forEach((_, index) => loadImage(index));
+                    observer.disconnect();
+                }
+            }, { rootMargin: '260px' });
+
+            imageObserver.observe(card);
+        } else {
+            images.forEach((_, index) => loadImage(index));
+        }
+    });
+
+    /* ══ PROJECT GALLERY — HORIZONTAL SCROLL, ARROWS, DRAG ══════════════════ */
+    const galleryTrack = document.getElementById('projects-track');
+
+    if (galleryTrack) {
+        const galleryPrev = document.getElementById('galleryPrev');
+        const galleryNext = document.getElementById('galleryNext');
+
+        function getCardStep() {
+            const card = galleryTrack.querySelector('.proj-card');
+            if (!card) return 400;
+            const styles = window.getComputedStyle(galleryTrack);
+            const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+            return card.getBoundingClientRect().width + gap;
+        }
+
+        function scrollGallery(direction) {
+            galleryTrack.scrollBy({
+                left: direction * getCardStep(),
+                behavior: prefersReduced() ? 'auto' : 'smooth'
+            });
+        }
+
+        galleryPrev?.addEventListener('click', () => scrollGallery(-1));
+        galleryNext?.addEventListener('click', () => scrollGallery(1));
+
+        function updateGalleryArrows() {
+            const maxScroll = Math.max(0, galleryTrack.scrollWidth - galleryTrack.clientWidth);
+            const atStart = galleryTrack.scrollLeft <= 2;
+            const atEnd = galleryTrack.scrollLeft >= maxScroll - 2;
+
+            if (galleryPrev) galleryPrev.disabled = atStart;
+            if (galleryNext) galleryNext.disabled = atEnd || maxScroll <= 2;
+        }
+
+        let galleryTicking = false;
+        galleryTrack.addEventListener('scroll', () => {
+            if (galleryTicking) return;
+            galleryTicking = true;
+            window.requestAnimationFrame(() => {
+                updateGalleryArrows();
+                galleryTicking = false;
+            });
+        }, { passive: true });
+
+        window.addEventListener('resize', updateGalleryArrows, { passive: true });
+        window.addEventListener('load', updateGalleryArrows, { once: true });
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(updateGalleryArrows).catch(() => { });
+        }
+        updateGalleryArrows();
+
+        // Keyboard support when the gallery track itself has focus.
+        galleryTrack.addEventListener('keydown', (event) => {
+            if (event.target !== galleryTrack) return;
+
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                scrollGallery(1);
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                scrollGallery(-1);
+            } else if (event.key === 'Home') {
+                event.preventDefault();
+                galleryTrack.scrollTo({ left: 0, behavior: prefersReduced() ? 'auto' : 'smooth' });
+            } else if (event.key === 'End') {
+                event.preventDefault();
+                galleryTrack.scrollTo({
+                    left: galleryTrack.scrollWidth,
+                    behavior: prefersReduced() ? 'auto' : 'smooth'
+                });
+            }
+        });
+
+        // Mouse drag-to-scroll (touch devices use native momentum scrolling).
+        let isDragging = false;
+        let dragMoved = false;
+        let dragStartX = 0;
+        let dragStartLeft = 0;
+        let activePointerId = null;
+
+        galleryTrack.addEventListener('pointerdown', (event) => {
+            if (event.pointerType !== 'mouse' || event.button !== 0) return;
+            if (event.target.closest('a, button')) return;
+
+            isDragging = true;
+            dragMoved = false;
+            dragStartX = event.clientX;
+            dragStartLeft = galleryTrack.scrollLeft;
+            activePointerId = event.pointerId;
+
+            galleryTrack.classList.add('dragging');
+
+            try {
+                galleryTrack.setPointerCapture(activePointerId);
+            } catch (error) {
+                /* pointer capture is a progressive enhancement */
+            }
+        });
+
+        galleryTrack.addEventListener('pointermove', (event) => {
+            if (!isDragging || event.pointerId !== activePointerId) return;
+
+            const dx = event.clientX - dragStartX;
+            if (Math.abs(dx) > 5) dragMoved = true;
+
+            if (dragMoved) {
+                galleryTrack.scrollLeft = dragStartLeft - dx;
+                event.preventDefault();
+            }
+        });
+
+        function stopDragging(event) {
+            if (!isDragging) return;
+            if (event && event.pointerId !== undefined && event.pointerId !== activePointerId) return;
+
+            isDragging = false;
+            galleryTrack.classList.remove('dragging');
+
+            if (activePointerId !== null) {
+                try {
+                    galleryTrack.releasePointerCapture(activePointerId);
+                } catch (error) {
+                    /* already released */
+                }
+            }
+            activePointerId = null;
+
+            // Let the click event check `dragMoved` first, then reset for the next gesture.
+            window.setTimeout(() => {
+                dragMoved = false;
+            }, 0);
+        }
+
+        galleryTrack.addEventListener('pointerup', stopDragging);
+        galleryTrack.addEventListener('pointercancel', stopDragging);
+        galleryTrack.addEventListener('lostpointercapture', stopDragging);
+
+        // Suppress accidental link/button clicks at the end of a drag.
+        galleryTrack.addEventListener('click', (event) => {
+            if (!dragMoved) return;
+            event.preventDefault();
+            event.stopPropagation();
+        }, true);
+    }
+
+    /* ══ FOOTER YEAR ════════════════════════════════════════════════════════ */
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
 })();

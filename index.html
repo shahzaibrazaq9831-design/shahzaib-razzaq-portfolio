@@ -4,738 +4,829 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shahzaib Razzaq | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description"
+        content="Portfolio of Shahzaib Razzaq — a frontend developer building responsive, modern web experiences with React and modern JavaScript.">
+    <meta name="theme-color" content="#09090b">
+    <title>Shahzaib Razzaq | Frontend Developer</title>
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%2310b981'%3ESR%3C/text%3E%3C/svg%3E">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        document.documentElement.classList.add('js');
+        // Safety net: never let the loader outstay its welcome, even if a script fails.
+        window.addEventListener('load', function () {
+            document.documentElement.classList.add('is-loaded');
+        });
+        setTimeout(function () {
+            document.documentElement.classList.add('is-loaded');
+        }, 2400);
+    </script>
 </head>
 
 <body>
 
+    <!-- ══ LOADER ══ -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="preloader-inner">
+            <span class="preloader-mark">SR</span>
+            <span class="preloader-track"><span class="preloader-fill"></span></span>
+        </div>
+    </div>
+
+    <a class="skip-link" href="#home">Skip to content</a>
+
     <!-- ══ NAVBAR ══ -->
     <header class="navbar" id="navbar">
-        <a href="#home" class="logo"><span class="logo-white">Shahzaib</span>Razzaq</a>
-        <nav class="nav-links" id="nav-links">
-            <a href="#home" class="nav-a">Home</a>
+        <a href="#home" class="logo" aria-label="Shahzaib Razzaq — home">
+            <span class="logo-white">Shahzaib</span>Razzaq
+        </a>
+
+        <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+            <a href="#home" class="nav-a active-nav">Home</a>
             <a href="#about" class="nav-a">About</a>
             <a href="#skills" class="nav-a">Skills</a>
             <a href="#projects" class="nav-a">Projects</a>
             <a href="#contact" class="nav-a">Contact</a>
-            <a href="Shahzaib-Razzaq-Resume.pdf" download class="btn-primary"> Resume</a>
+            <a href="Shahzaib-Razzaq-Resume.pdf" download class="btn-primary nav-resume">Resume</a>
         </nav>
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+
+        <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false"
+            aria-controls="mobile-menu">
             <span></span><span></span><span></span>
         </button>
     </header>
 
     <!-- mobile menu -->
-    <div class="mobile-menu" id="mobile-menu">
-        <a href="#home" class="mob-a">Home</a>
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <a href="#home" class="mob-a active-nav">Home</a>
         <a href="#about" class="mob-a">About</a>
         <a href="#skills" class="mob-a">Skills</a>
         <a href="#projects" class="mob-a">Projects</a>
         <a href="#contact" class="mob-a">Contact</a>
-        <a href="Shahzaib-Razzaq-Resume.pdf" class="mob-resume">Resume</a>
-        <!-- <a href="Shahzaib Razzaq Resume.pdf" download class="btn-primary">Download Resume</a>/ -->
+        <a href="Shahzaib-Razzaq-Resume.pdf" download class="mob-resume">Download Resume</a>
     </div>
 
+    <main>
 
-    <!-- ══ HERO ══ -->
-    <section id="home" class="hero">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-        <div class="hero-inner">
-            <div class="hero-tag reveal">
-                <span class="tag-dot"></span>Available for work
-            </div>
-            <h1 class="hero-h1 reveal">
-                <span class="hero-sub">Hey, I'm</span>
-                <span class="hero-name" id="heroName"></span>
-            </h1>
-            <p class="hero-desc reveal">
-                I'm a <span class="em">Frontend Developer</span> with a strong foundation in
-                <span class="em">React.js</span>, modern hooks, and component-based architecture —
-                driven by a passion for crafting intuitive digital experiences.
-            </p>
-            <span class="hero-note reveal">
-                Passionate about <span class="em">React ecosystem</span>,
-                clean UI, and turning ideas into real deployed products.
-            </span>
-            <div class="hero-btns reveal">
-                <a href="#projects" class="btn-primary">Explore My Projects</a>
-                <a href="#contact" class="btn-outline">Get in Touch</a>
-            </div>
-        </div>
-    </section>
+        <!-- ══ HERO ══ -->
+        <section id="home" class="hero">
+            <div class="blob blob-1" aria-hidden="true"></div>
+            <div class="blob blob-2" aria-hidden="true"></div>
+            <div class="blob blob-3" aria-hidden="true"></div>
 
-    <!-- ══ ABOUT ══ -->
-    <section id="about" class="about-section">
-        <div class="about-inner">
-            <div class="sec-header reveal">
-                <span class="sec-label">About Me</span>
-                <h2 class="sec-title">The Mind Behind the Code</h2>
+            <div class="hero-inner">
+                <div class="hero-tag reveal">
+                    <span class="tag-dot"></span>Available for work
+                </div>
+
+                <h1 class="hero-h1">
+                    <span class="hero-sub">Hey, I'm</span>
+                    <span class="hero-name-line">
+                        <span class="hero-name" id="heroName">Shahzaib</span><span class="type-cursor"
+                            id="typeCursor" aria-hidden="true">|</span>
+                    </span>
+                </h1>
+
+                <p class="hero-desc reveal">
+                    I'm a <span class="em">Frontend Developer</span> with a strong foundation in
+                    <span class="em">React.js</span>, Redux Toolkit, and modern JavaScript — with hands-on
+                    experience building responsive web applications and WordPress solutions.
+                </p>
+
+                <span class="hero-note reveal">
+                    Currently building real projects at <span class="em">Enigmatix</span>,
+                    turning ideas into polished, deployed products.
+                </span>
+
+                <div class="hero-btns reveal">
+                    <a href="#projects" class="btn-primary">Explore My Projects</a>
+                    <a href="#contact" class="btn-outline">Get in Touch</a>
+                </div>
             </div>
-            <div class="about-grid">
-                <!-- image -->
-                <div class="about-img-wrap reveal">
-                    <div class="about-img-glow"></div>
-                    <div class="about-img-card">
-                        <img src="profile.jfif" alt="Shahzaib Razzaq" class="about-img">
-                        <div class="about-img-overlay"></div>
-                        <div class="about-badge">
-                            <span class="badge-num">1 </span>
-                            <span class="badge-label">year of experience</span>
+        </section>
+
+        <!-- ══ ABOUT ══ -->
+        <section id="about" class="about-section">
+            <div class="about-inner">
+                <div class="sec-header reveal">
+                    <span class="sec-label">About Me</span>
+                    <h2 class="sec-title">The Mind Behind the Code</h2>
+                </div>
+
+                <div class="about-grid">
+                    <!-- image -->
+                    <div class="about-img-wrap reveal">
+                        <div class="about-img-glow" aria-hidden="true"></div>
+                        <div class="about-img-card">
+                            <img src="profile.jfif" alt="Shahzaib Razzaq" class="about-img" width="745" height="1024">
+                            <div class="about-img-overlay" aria-hidden="true"></div>
+                            <div class="about-badge">
+                                <span class="badge-num">2+</span>
+                                <span class="badge-label">years of experience</span>
+                            </div>
+                        </div>
+                        <div class="corner tl" aria-hidden="true"></div>
+                        <div class="corner br" aria-hidden="true"></div>
+                    </div>
+
+                    <!-- text -->
+                    <div class="about-text reveal">
+                        <h3 class="about-name">
+                            <span class="em">Shahzaib Razzaq</span> — Frontend Developer
+                        </h3>
+                        <p class="about-para">
+                            I'm a passionate Frontend Developer with 2+ years of hands-on experience building
+                            responsive web applications and WordPress solutions. From React interfaces to luxury
+                            e-commerce storefronts, I focus on clean, performant experiences that solve real
+                            business challenges.
+                        </p>
+
+                        <div class="about-points">
+                            <h4 class="points-title">What I Bring to the Table:</h4>
+
+                            <div class="point-row">
+                                <span class="point-arrow" aria-hidden="true">›</span>
+                                <p><strong>React Expertise</strong> — Building React applications with
+                                    <span class="em">hooks, Context API, Redux Toolkit</span> and reusable,
+                                    component-based architecture.
+                                </p>
+                            </div>
+
+                            <div class="point-row">
+                                <span class="point-arrow" aria-hidden="true">›</span>
+                                <p><strong>Real Projects</strong> — Built and deployed
+                                    <span class="em">AutoVerse</span> (vehicle marketplace) and
+                                    <span class="em">Velmore</span> (luxury perfume e-commerce) with responsive,
+                                    component-driven interfaces.
+                                </p>
+                            </div>
+
+                            <div class="point-row">
+                                <span class="point-arrow" aria-hidden="true">›</span>
+                                <p><strong>Clean UI</strong> — Crafting responsive, dark-themed interfaces with
+                                    <span class="em">Tailwind CSS, modern CSS animations</span> and attention to
+                                    detail.
+                                </p>
+                            </div>
+
+                            <div class="point-row">
+                                <span class="point-arrow" aria-hidden="true">›</span>
+                                <p><strong>WordPress &amp; SEO</strong> — Building custom WordPress themes and
+                                    plugins, and improving search visibility with
+                                    <span class="em">on-page SEO</span> for client websites.
+                                </p>
+                            </div>
+
+                            <div class="point-row">
+                                <span class="point-arrow" aria-hidden="true">›</span>
+                                <p><strong>Dev Workflow</strong> — Working confidently with
+                                    <span class="em">Git, GitHub, VS Code, Vite, and npm</span> in a professional
+                                    development environment.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="about-divider" aria-hidden="true"></div>
+                        <a href="Shahzaib-Razzaq-Resume.pdf" download class="btn-primary">Download Resume</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══ SKILLS ══ -->
+        <section id="skills" class="skills-section">
+            <div class="skills-inner">
+                <div class="sec-header reveal">
+                    <h2 class="sec-title-num"><span class="num">02.</span> Technical Expertise</h2>
+                    <p class="sec-desc">I specialize in React and modern frontend technologies, building
+                        performant and visually polished user experiences.</p>
+                </div>
+
+                <div class="skills-grid" data-stagger>
+
+                    <div class="skill-card emerald reveal">
+                        <div class="skill-icon" aria-hidden="true">&#60;/&#62;</div>
+                        <h3>Frontend Development</h3>
+                        <p>Building responsive websites and user interfaces with modern web technologies, WordPress,
+                            and component-based architecture.</p>
+                        <div class="skill-tags">
+                            <span>HTML5</span><span>CSS3</span><span>Responsive Design</span><span>WordPress</span>
                         </div>
                     </div>
-                    <div class="corner tl"></div>
-                    <div class="corner br"></div>
 
-                </div>
-                <!-- text -->
-                <div class="about-text reveal">
-                    <h3 class="about-name">
-                        <span class="em">Shahzaib Razzaq</span> - Software Developer
-                    </h3>
-                    <p class="about-para">
-                        I'm a passionate Software Developer with two years of experience crafting exceptional digital
-                        experiences. My expertise lies in building modern, responsive, and performance-optimized web
-                        applications that solve complex business challenges.
-                    </p>
-                    <div class="about-points">
-                        <h4 class="points-title">What I Bring to the Table:</h4>
-                        <div class="point-row">
-                            <span class="point-arrow">›</span>
-                            <p><strong>React Expertise</strong> - Deep understanding of all core hooks:
-                                <span class="em">useState, useEffect, useMemo, useCallback, useRef, useContext,
-                                    useReducer</span> and custom hooks.
-                            </p>
-                        </div>
-                        <div class="point-row">
-                            <span class="point-arrow">›</span>
-                            <p><strong>Real Projects</strong> - Built and deployed
-                                <span class="em">AutoVerse</span> (car dealership) and
-                                <span class="em">Velmore</span> (luxury perfume store) with full admin dashboards.
-                            </p>
-                        </div>
-                        <div class="point-row">
-                            <span class="point-arrow">›</span>
-                            <p><strong>Clean UI</strong> - Crafting responsive, dark-themed interfaces with
-                                <span class="em">CSS Modules, CSS animations</span> and attention to detail.
-                            </p>
-                        </div>
-                        <div class="point-row">
-                            <span class="point-arrow">›</span>
-                            <p><strong>Modern JavaScript</strong> - Writing clean, efficient code with
-                                <span class="em">ES6+, async/await, and array methods</span> for scalable applications.
-                            </p>
-                        </div>
-                        <div class="point-row">
-                            <span class="point-arrow">›</span>
-                            <p><strong>Version Control</strong> - Managing projects confidently with
-                                <span class="em">Git, GitHub, and Vite</span> in a professional dev workflow.
-                            </p>
+                    <div class="skill-card sky reveal">
+                        <div class="skill-icon" aria-hidden="true">{ }</div>
+                        <h3>React Ecosystem</h3>
+                        <p>Building scalable React applications with hooks, Context API, state management, and
+                            reusable component architecture.</p>
+                        <div class="skill-tags">
+                            <span>React.js</span><span>React Hooks</span><span>Context API</span><span>Redux
+                                Toolkit</span>
                         </div>
                     </div>
-                    <div class="about-divider"></div>
-                    <a href="Shahzaib-Razzaq-Resume.pdf" download class="btn-primary">Download Resume</a>
+
+                    <div class="skill-card purple reveal">
+                        <div class="skill-icon" aria-hidden="true">⚡</div>
+                        <h3>JavaScript &amp; ES6+</h3>
+                        <p>Writing clean modern JavaScript with async patterns, array methods, closures, and modular
+                            code structure.</p>
+                        <div class="skill-tags">
+                            <span>ES6+</span><span>Async/Await</span><span>Array Methods</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card amber reveal">
+                        <div class="skill-icon" aria-hidden="true">✦</div>
+                        <h3>Animations &amp; UI Polish</h3>
+                        <p>Creating smooth transitions and engaging micro-interactions with CSS animations and
+                            keyframes.</p>
+                        <div class="skill-tags">
+                            <span>CSS Animations</span><span>Keyframes</span><span>Transitions</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card pink reveal">
+                        <div class="skill-icon" aria-hidden="true">◈</div>
+                        <h3>UI Design &amp; Styling</h3>
+                        <p>Designing clean, dark-themed interfaces with attention to typography, spacing, and
+                            visual hierarchy.</p>
+                        <div class="skill-tags">
+                            <span>Tailwind CSS</span><span>Typography</span><span>Visual Hierarchy</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card green reveal">
+                        <div class="skill-icon" aria-hidden="true">⑂</div>
+                        <h3>Dev Workflow</h3>
+                        <p>Managing projects with version control and modern build tools in a professional development
+                            environment.</p>
+                        <div class="skill-tags">
+                            <span>Git</span><span>GitHub</span><span>VS Code</span><span>Vite</span><span>npm</span>
+                        </div>
+                    </div>
+
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ══ SKILLS ══ -->
-    <section id="skills" class="skills-section">
-        <div class="skills-inner">
-            <div class="sec-header reveal">
-                <h2 class="sec-title-num"><span class="num">02.</span> Technical Expertise</h2>
-                <p class="sec-desc">I specialize in React and modern frontend technologies, building
-                    performant and visually polished user experiences.</p>
-            </div>
-            <div class="skills-grid">
-
-                <div class="skill-card emerald reveal">
-                    <div class="skill-icon">&#60;/&#62;</div>
-                    <h3>Frontend Development</h3>
-                    <p>Building responsive and interactive user interfaces with modern web technologies and
-                        component-based architecture.</p>
-                    <div class="skill-tags">
-                        <span>React.js</span><span>HTML5</span><span>CSS3</span>
-                    </div>
+        <!-- ══ TIMELINE ══ -->
+        <section id="timeline" class="timeline-section">
+            <div class="timeline-inner">
+                <div class="sec-header reveal">
+                    <h2 class="sec-title-num"><span class="num">03.</span> Professional Timeline</h2>
+                    <p class="sec-desc">A journey through my growth, showcasing the milestones along the way.</p>
                 </div>
 
-                <div class="skill-card sky reveal">
-                    <div class="skill-icon">{ }</div>
-                    <h3>React Ecosystem</h3>
-                    <p>Building scalable React applications with all core hooks, state management, and client-side
-                        routing.</p>
-                    <div class="skill-tags">
-                        <span>React.js</span> <span>React Hooks</span><span>Context
-                            API</span><span>Redux</span><span>React Router</span>
+                <div class="timeline-track">
+                    <div class="timeline-line" aria-hidden="true"></div>
+
+                    <!-- Event 1 -->
+                    <div class="timeline-event left">
+                        <div class="timeline-card">
+                            <h3 class="timeline-date">2024 – 2025 · Lahore, Pakistan</h3>
+                            <h4 class="timeline-role">WordPress Developer at ID LOGIX (Pvt) Ltd</h4>
+                            <p class="timeline-desc">Built responsive WordPress websites and custom plugins for client
+                                projects, with a focus on clean implementation and search visibility.</p>
+                            <ul class="timeline-list">
+                                <li>Built responsive WordPress websites from scratch using custom themes, translating
+                                    design requirements into fully functional sites.</li>
+                                <li>Customized and developed WordPress plugins to extend site functionality for
+                                    specific client needs.</li>
+                                <li>Performed on-page SEO optimization including meta tags, site structure, and content
+                                    to improve search visibility.</li>
+                            </ul>
+                        </div>
+                        <div class="timeline-dot" aria-hidden="true"></div>
                     </div>
+
+                    <!-- Event 2 -->
+                    <div class="timeline-event right">
+                        <div class="timeline-card">
+                            <h3 class="timeline-date">2025 – Present · Bahawalpur, Pakistan</h3>
+                            <h4 class="timeline-role">Web Developer (Intern) at Enigmatix</h4>
+                            <p class="timeline-desc">Currently building responsive web interfaces with HTML, CSS,
+                                JavaScript, and React while collaborating with the team under agile sprints.</p>
+                            <ul class="timeline-list">
+                                <li>Building responsive web interfaces using HTML, CSS, JavaScript, and React.</li>
+                                <li>Built and styled 10+ UI components and utilized Redux Toolkit for state
+                                    management.</li>
+                                <li>Debugged and optimized frontend code, collaborating with the team under agile
+                                    sprints.</li>
+                            </ul>
+                        </div>
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                    </div>
+
                 </div>
 
-                <div class="skill-card purple reveal">
-                    <div class="skill-icon">⚡</div>
-                    <h3>JavaScript & ES6+</h3>
-                    <p>Writing clean modern JavaScript with async patterns, array methods, closures, and modular code
-                        structure.</p>
-                    <div class="skill-tags">
-                        <span>ES6+</span><span>Async/Await</span><span>Array Methods</span>
+                <div class="timeline-extras">
+                    <div class="timeline-extra reveal">
+                        <h3>Education</h3>
+                        <p><strong>Bachelor of Information Technology</strong></p>
+                        <p>The Islamia University of Bahawalpur · CGPA 3.2</p>
+                        <p>2020 – 2024 · Bahawalpur, Pakistan</p>
                     </div>
-                </div>
-
-                <div class="skill-card amber reveal">
-                    <div class="skill-icon">✦</div>
-                    <h3>Animations & UI Polish</h3>
-                    <p>Creating smooth transitions and engaging micro-interactions with CSS animations and keyframes.
-                    </p>
-                    <div class="skill-tags">
-                        <span>CSS Animations</span><span>Keyframes</span><span>Transitions</span>
-                    </div>
-                </div>
-
-                <div class="skill-card pink reveal">
-                    <div class="skill-icon">◈</div>
-                    <h3>UI Design & Styling</h3>
-                    <p>Designing clean, dark-themed luxury interfaces with attention to typography, spacing, and visual
-                        hierarchy.</p>
-                    <div class="skill-tags">
-                        <span>CSS Modules</span><span>Responsive Design</span><span>Responsive Design</span>
-                    </div>
-                </div>
-
-                <div class="skill-card green reveal">
-                    <div class="skill-icon">⑂</div>
-                    <h3>Dev Workflow</h3>
-                    <p>Managing projects with version control and modern build tools in a professional development
-                        environment.</p>
-                    <div class="skill-tags">
-                        <span>Git</span><span>GitHub</span><span>Vite</span><span>npm</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-    <!-- ══ TIMELINE ══ -->
-    <section id="timeline" class="timeline-section">
-        <div class="timeline-inner">
-            <div class="sec-header reveal">
-                <h2 class="sec-title-num"><span class="num">03.</span> Professional Timeline</h2>
-                <p class="sec-desc">A journey through my growth, showcasing the milestones along the way.</p>
-            </div>
-
-            <div class="timeline-track">
-                <div class="timeline-line"></div>
-
-                <!-- Event 1 -->
-                <div class="timeline-event left">
-                    <div class="timeline-card">
-                        <h3 class="timeline-date">2025</h3>
-                        <h4 class="timeline-role">Junior Front-End Developer at Enigmatix</h4>
-                        <p class="timeline-desc">Began my career in front-end development, joining Enigmatix to build
-                            responsive and user-friendly web applications while honing my skills in modern JavaScript
-                            frameworks.</p>
-                        <ul class="timeline-list">
-                            <li>Developed responsive web interfaces using React.js and vanilla JavaScript.</li>
-                            <li>Collaborated with design teams to translate wireframes into functional UI components.
-                            </li>
-                            <li>Learned and applied foundational state management with Mobx and Redux for small-scale
-                                projects.</li>
-                            <li>Assisted in integrating RESTful APIs to connect front-end interfaces with backend
-                                services.</li>
+                    <div class="timeline-extra reveal">
+                        <h3>Certifications</h3>
+                        <ul class="timeline-extra-list">
+                            <li>React (Basic) Certificate — HackerRank</li>
+                            <li>JavaScript (Basic) Certificate — HackerRank</li>
                         </ul>
                     </div>
-                    <div class="timeline-dot"></div>
                 </div>
-
-                <!-- Event 2 -->
-                <div class="timeline-event right">
-                    <div class="timeline-card">
-                        <h3 class="timeline-date">2026 (Present)</h3>
-                        <h4 class="timeline-role">Senior Front-End Developer at Enigmatix</h4>
-                        <p class="timeline-desc">Currently leading front-end development initiatives at Enigmatix,
-                            delivering scalable, high-performance web and desktop applications with a focus on
-                            modularity, performance, and user experience.</p>
-                        <ul class="timeline-list">
-                            <li>Built scalable, high-performance web apps with React.js focusing on clean, reusable
-                                code.</li>
-                            <li>Managed complex state with Mobx and Redux Toolkit for efficient data handling and
-                                synchronization.</li>
-                            <li>Collaborated with UI/UX designers to translate design systems into fully functional,
-                                responsive components.</li>
-                        </ul>
-                    </div>
-                    <div class="timeline-dot"></div>
-                </div>
-
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ══ PROJECTS — HORIZONTAL SCROLL ══════════════════════════════════════════
-     #projects  → tall section that drives the scroll
-     .projects-sticky → sticks to viewport while scrolling happens
-     .projects-track  → the row that moves horizontally
-════════════════════════════════════════════════════════════════════════════ -->
-    <section id="projects">
-        <div class="projects-sticky">
-            <div class="projects-inner-h">
+        <!-- ══ PROJECTS — HORIZONTAL GALLERY ══ -->
+        <section id="projects" class="projects-section">
+            <div class="projects-inner">
+                <div class="projects-header reveal">
+                    <div class="proj-label-col">
+                        <p class="proj-section-num">04.</p>
+                        <h2 class="proj-section-title">Project Gallery</h2>
+                        <p class="proj-section-sub">A curated showcase of my work, blending creativity and technology.
+                        </p>
+                    </div>
 
-                <!-- section label (stays visible on the left) -->
-                <div class="proj-label-col">
-                    <p class="proj-section-num">04.</p>
-                    <h2 class="proj-section-title">Project Gallery</h2>
-                    
-                    <p class="proj-section-sub">A curated showcase of my work,<br>blending creativity and technology.
-                    </p>
-                    <div class="proj-scroll-hint">
-                        <span>Scroll to explore</span>
-                        <svg width="28" height="14" viewBox="0 0 28 14" fill="none">
-                            <path d="M1 7h26M20 1l7 6-7 6" stroke="#10b981" stroke-width="1.5" stroke-linecap="round"
-                                stroke-linejoin="round" />
-                        </svg>
+                    <div class="gallery-controls">
+                        <button class="gallery-arrow" id="galleryPrev" type="button"
+                            aria-label="Scroll projects left" aria-controls="projects-track">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <button class="gallery-arrow" id="galleryNext" type="button"
+                            aria-label="Scroll projects right" aria-controls="projects-track">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
                     </div>
                 </div>
-              
 
-                <!-- scrolling cards row -->
-                <div class="projects-track" id="projects-track">
+                <div class="projects-track" id="projects-track" tabindex="0"
+                    aria-label="Project gallery. Scroll horizontally to explore all projects.">
 
-                    <!-- Card 1 — velmore -->
-                    <div class="proj-card">
+                    <!-- 01 — Velmore -->
+                    <article class="proj-card reveal" aria-roledescription="carousel"
+                        aria-label="Velmore project screenshots">
                         <div class="proj-img-wrap">
                             <div class="proj-img active" style="background-image:url('p1img1.png')"></div>
-                            <div class="proj-img" style="background-image:url('p1img2.png')"></div>
-                            <div class="proj-img" style="background-image:url('p1img3.png')"></div>
+                            <div class="proj-img" data-bg="p1img2.png"></div>
+                            <div class="proj-img" data-bg="p1img3.png"></div>
 
-                            <button class="proj-nav prev" aria-label="Previous image">‹</button>
-                            <button class="proj-nav next" aria-label="Next image">›</button>
+                            <span class="proj-index" aria-hidden="true">01</span>
 
-                            <div class="proj-dots">
-                                <span class="dot active"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </div>
+                            <button class="proj-nav prev" type="button" aria-label="Previous Velmore screenshot">‹</button>
+                            <button class="proj-nav next" type="button" aria-label="Next Velmore screenshot">›</button>
+
+                            <div class="proj-dots" role="tablist" aria-label="Velmore screenshots"></div>
                         </div>
 
                         <div class="proj-overlay">
                             <div class="proj-info">
                                 <h3>Velmore.com</h3>
-                                <p class="p1">A modern car dealership website with smooth UI, product listings, and
-                                    deployed on
-                                    InfinityFree hosting.</p>
-                                <span class="proj-counter">1 / 3</span>
+                                <p>A luxury perfume storefront with a dark-gold aesthetic, curated collections, tester
+                                    packs, cart, and PKR pricing.</p>
+                                <span class="proj-counter" aria-live="polite">1 / 3</span>
                             </div>
                             <div class="proj-tags">
-                                <span>React.js</span><span>Vite</span><span>CSS Modules</span>
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>MySQL</span>
                             </div>
                             <a href="https://shahzaibrazaq9831-design.github.io/velmore.pk/" class="proj-link"
-                                target="_blank">Live Demo ↗</a>
+                                target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- card 1.1   thefifthavenue -->
-
-                    <div class="proj-card">
+                    <!-- 02 — The Fifth Avenue Hotel -->
+                    <article class="proj-card reveal" aria-roledescription="carousel"
+                        aria-label="The Fifth Avenue Hotel project screenshots">
                         <div class="proj-img-wrap">
                             <div class="proj-img active" style="background-image:url('p10img1.png')"></div>
-                            <div class="proj-img" style="background-image:url('p10img2.png')"></div>
-                            <div class="proj-img" style="background-image:url('p10img3.png')"></div>
-                            <div class="proj-img" style="background-image:url('p10img4.png')"></div>
-                            <div class="proj-img" style="background-image:url('p10img5.png')"></div>
-                            <div class="proj-img" style="background-image:url('p10img6.png')"></div>
+                            <div class="proj-img" data-bg="p10img2.png"></div>
+                            <div class="proj-img" data-bg="p10img3.png"></div>
+                            <div class="proj-img" data-bg="p10img4.png"></div>
+                            <div class="proj-img" data-bg="p10img5.png"></div>
+                            <div class="proj-img" data-bg="p10img6.png"></div>
 
+                            <span class="proj-index" aria-hidden="true">02</span>
 
-                            <button class="proj-nav prev" aria-label="Previous image">‹</button>
-                            <button class="proj-nav next" aria-label="Next image">›</button>
+                            <button class="proj-nav prev" type="button"
+                                aria-label="Previous The Fifth Avenue Hotel screenshot">‹</button>
+                            <button class="proj-nav next" type="button"
+                                aria-label="Next The Fifth Avenue Hotel screenshot">›</button>
 
-                            <div class="proj-dots">
-                                <span class="dot active"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </div>
+                            <div class="proj-dots" role="tablist"
+                                aria-label="The Fifth Avenue Hotel screenshots"></div>
                         </div>
 
                         <div class="proj-overlay">
                             <div class="proj-info">
-                                <h3>TheFifth Avenue</h3>
-                                <p class="p1">A luxury hotel website showcasing elegant rooms, fine dining, and
-                                    exclusive experiences through a modern, immersive design.</p>
-                                <span class="proj-counter">1 / 3</span>
+                                <h3>The Fifth Avenue</h3>
+                                <p>A luxury hotel website showcasing elegant rooms, fine dining, and exclusive
+                                    experiences through a modern, immersive design.</p>
+                                <span class="proj-counter" aria-live="polite">1 / 6</span>
                             </div>
                             <div class="proj-tags">
-                                <span>html</span><span>css</span><span>java script</span> <span>node.js</span>
-                                <span>REST API</span> <span>MySQL</span>
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>REST
+                                    API</span><span>MySQL</span>
                             </div>
                             <a href="https://shahzaibrazaq9831-design.github.io/thefifthavenue/" class="proj-link"
-                                target="_blank">Live Demo ↗</a>
+                                target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- card 1.2 trustline -->
-
-                    <div class="proj-card">
+                    <!-- 03 — Trustline -->
+                    <article class="proj-card reveal" aria-roledescription="carousel"
+                        aria-label="Trustline project screenshots">
                         <div class="proj-img-wrap">
                             <div class="proj-img active" style="background-image:url('p11img1.png')"></div>
-                            <div class="proj-img" style="background-image:url('p11img2.png')"></div>
-                            <div class="proj-img" style="background-image:url('p11img3.png')"></div>
-                            <div class="proj-img" style="background-image:url('p11img4.png')"></div>
+                            <div class="proj-img" data-bg="p11img2.png"></div>
+                            <div class="proj-img" data-bg="p11img3.png"></div>
+                            <div class="proj-img" data-bg="p11img4.png"></div>
 
+                            <span class="proj-index" aria-hidden="true">03</span>
 
+                            <button class="proj-nav prev" type="button"
+                                aria-label="Previous Trustline screenshot">‹</button>
+                            <button class="proj-nav next" type="button" aria-label="Next Trustline screenshot">›</button>
 
-
-                            <button class="proj-nav prev" aria-label="Previous image">‹</button>
-                            <button class="proj-nav next" aria-label="Next image">›</button>
-
-                            <div class="proj-dots">
-                                <span class="dot active"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </div>
+                            <div class="proj-dots" role="tablist" aria-label="Trustline screenshots"></div>
                         </div>
 
                         <div class="proj-overlay">
                             <div class="proj-info">
                                 <h3>Trustline</h3>
-                                <p class="p1">short
-
-                                    Trustline is a full-stack digital banking app with secure accounts, real-time
-                                    transfers, and a clean, modern dashboard.</p>
-                                <span class="proj-counter">1 / 3</span>
+                                <p>A full-stack digital banking app with secure accounts, real-time transfers, and a
+                                    clean, modern dashboard.</p>
+                                <span class="proj-counter" aria-live="polite">1 / 4</span>
                             </div>
                             <div class="proj-tags">
-                                <span>React</span> <span>JavaScript</span> <span>Node.js</span>
-                                <span>Express</span> <span>REST API</span> <span>SQLite</span>
+                                <span>React</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>REST
+                                    API</span><span>SQLite</span>
                             </div>
                             <a href="https://shahzaibrazaq9831-design.github.io/trustline/" class="proj-link"
-                                target="_blank">Live Demo ↗</a>
+                                target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
                         </div>
-                    </div>
+                    </article>
 
-
-                    <!-- Card 2 — Fifth Avenue -->
-                    <div class="proj-card">
+                    <!-- 04 — Fifth Avenue Pizzalogist -->
+                    <article class="proj-card reveal" aria-roledescription="carousel"
+                        aria-label="Fifth Avenue project screenshots">
                         <div class="proj-img-wrap">
                             <div class="proj-img active" style="background-image:url('p2img1.png')"></div>
-                            <div class="proj-img" style="background-image:url('p2img2.png')"></div>
-                            <div class="proj-img" style="background-image:url('p2img3.png')"></div>
+                            <div class="proj-img" data-bg="p2img2.png"></div>
+                            <div class="proj-img" data-bg="p2img3.png"></div>
 
+                            <span class="proj-index" aria-hidden="true">04</span>
 
-                            <button class="proj-nav prev" aria-label="Previous image">‹</button>
-                            <button class="proj-nav next" aria-label="Next image">›</button>
+                            <button class="proj-nav prev" type="button"
+                                aria-label="Previous Fifth Avenue screenshot">‹</button>
+                            <button class="proj-nav next" type="button"
+                                aria-label="Next Fifth Avenue screenshot">›</button>
 
-                            <div class="proj-dots">
-                                <span class="dot active"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </div>
+                            <div class="proj-dots" role="tablist" aria-label="Fifth Avenue screenshots"></div>
                         </div>
 
                         <div class="proj-overlay">
                             <div class="proj-info">
                                 <h3>Fifth Avenue</h3>
-                                <p>A luxury perfume storefront with dark gold aesthetic, shopping cart, PKR pricing, and
-                                    a full admin dashboard.</p>
-                                <span class="proj-counter">1 / 3</span>
+                                <p>A pizza ordering website with menu browsing, cart management, order search, and a
+                                    simple checkout flow.</p>
+                                <span class="proj-counter" aria-live="polite">1 / 3</span>
                             </div>
                             <div class="proj-tags">
                                 <span>HTML</span><span>CSS</span><span>JavaScript</span>
                             </div>
                             <a href="https://shahzaibrazaq9831-design.github.io/fifth-avenue/" class="proj-link"
-                                target="_blank">Live Demo ↗</a>
+                                target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Card 3 — Velmore Admin -->
-                    <div class="proj-card">
+                    <!-- 05 — Property Advisor -->
+                    <article class="proj-card reveal" aria-roledescription="carousel"
+                        aria-label="Property Advisor project screenshots">
                         <div class="proj-img-wrap">
-                            <div class="proj-img active" style="background-image:url('p3img1.png')">
-                            </div>
-                            <div class="proj-img" style="background-image:url('p3img2.png')"></div>
-                            <div class="proj-img" style="background-image:url('p3img3.png')"></div>
-                            <div class="proj-img" style="background-image:url('p3img4.png')"></div>
+                            <div class="proj-img active" style="background-image:url('p3img1.png')"></div>
+                            <div class="proj-img" data-bg="p3img2.png"></div>
+                            <div class="proj-img" data-bg="p3img3.png"></div>
+                            <div class="proj-img" data-bg="p3img4.png"></div>
 
-                            <button class="proj-nav prev" aria-label="Previous image">‹</button>
-                            <button class="proj-nav next" aria-label="Next image">›</button>
+                            <span class="proj-index" aria-hidden="true">05</span>
 
-                            <div class="proj-dots">
-                                <span class="dot active"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </div>
+                            <button class="proj-nav prev" type="button"
+                                aria-label="Previous Property Advisor screenshot">‹</button>
+                            <button class="proj-nav next" type="button"
+                                aria-label="Next Property Advisor screenshot">›</button>
+
+                            <div class="proj-dots" role="tablist" aria-label="Property Advisor screenshots"></div>
                         </div>
 
                         <div class="proj-overlay">
                             <div class="proj-info">
                                 <h3>Property Advisor</h3>
-                                <p>Full admin panel with order management, stock tracking, earnings charts, tester log,
-                                    and printable delivery slips.</p>
-                                <span class="proj-counter">1 / 3</span>
+                                <p>A real estate website with property search, service pages, and a clean, responsive
+                                    layout for buyers and investors.</p>
+                                <span class="proj-counter" aria-live="polite">1 / 4</span>
                             </div>
                             <div class="proj-tags">
-                                <span>HTML</span><span>CSS</span><span>java script</span>
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
                             </div>
                             <a href="https://shahzaibrazaq9831-design.github.io/property-advisor/" class="proj-link"
-                                target="_blank">Live Demo ↗</a>
+                                target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Card 4 — React Hooks Practice -->
-                    <div class="proj-card">
+                    <!-- 06 — AutoVerse -->
+                    <article class="proj-card reveal" aria-roledescription="carousel"
+                        aria-label="AutoVerse project screenshots">
                         <div class="proj-img-wrap">
                             <div class="proj-img active" style="background-image:url('p4img1.png')"></div>
-                            <div class="proj-img" style="background-image:url('p4img2.png')"></div>
-                            <div class="proj-img" style="background-image:url('p4img3.png')"></div>
-                            <div class="proj-img" style="background-image:url('p4img4.png')"></div>
+                            <div class="proj-img" data-bg="p4img2.png"></div>
+                            <div class="proj-img" data-bg="p4img3.png"></div>
+                            <div class="proj-img" data-bg="p4img4.png"></div>
 
-                            <button class="proj-nav prev" aria-label="Previous image">‹</button>
-                            <button class="proj-nav next" aria-label="Next image">›</button>
+                            <span class="proj-index" aria-hidden="true">06</span>
 
-                            <div class="proj-dots">
-                                <span class="dot active"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </div>
+                            <button class="proj-nav prev" type="button"
+                                aria-label="Previous AutoVerse screenshot">‹</button>
+                            <button class="proj-nav next" type="button"
+                                aria-label="Next AutoVerse screenshot">›</button>
+
+                            <div class="proj-dots" role="tablist" aria-label="AutoVerse screenshots"></div>
                         </div>
 
                         <div class="proj-overlay">
                             <div class="proj-info">
-                                <h3>Autoverse</h3>
-                                <p>Collection of React practice projects covering all hooks — Timer, Forms, useMemo,
-                                    useCallback, custom hooks and more.</p>
-                                <span class="proj-counter">1 / 3</span>
+                                <h3>AutoVerse</h3>
+                                <p>A car dealership website with an immersive vehicle showcase, model filtering, and a
+                                    full admin dashboard.</p>
+                                <span class="proj-counter" aria-live="polite">1 / 4</span>
                             </div>
                             <div class="proj-tags">
-                                <span>React.js</span><span>Hooks</span><span>Vite</span>
+                                <span>React.js</span><span>Vite</span><span>CSS</span>
                             </div>
-                            <a href="#" class="proj-link" target="_blank">GitHub ↗</a>
+                            <a href="https://autoverse-iota.vercel.app" class="proj-link" target="_blank"
+                                rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
                         </div>
-                    </div>
-                    <!-- Card 5 — simple calculator -->
-                    <div class="proj-card">
+                    </article>
+
+                    <!-- 07 — Simple Calculator -->
+                    <article class="proj-card reveal" aria-roledescription="carousel"
+                        aria-label="Simple Calculator project screenshots">
                         <div class="proj-img-wrap">
                             <div class="proj-img active" style="background-image:url('p5img1.png')"></div>
-                            <div class="proj-img" style="background-image:url('p5img2.png')"></div>
+                            <div class="proj-img" data-bg="p5img2.png"></div>
 
+                            <span class="proj-index" aria-hidden="true">07</span>
 
-                            <button class="proj-nav prev" aria-label="Previous image">‹</button>
-                            <button class="proj-nav next" aria-label="Next image">›</button>
+                            <button class="proj-nav prev" type="button"
+                                aria-label="Previous Simple Calculator screenshot">‹</button>
+                            <button class="proj-nav next" type="button"
+                                aria-label="Next Simple Calculator screenshot">›</button>
 
-                            <div class="proj-dots">
-                                <span class="dot active"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </div>
+                            <div class="proj-dots" role="tablist" aria-label="Simple Calculator screenshots"></div>
                         </div>
 
                         <div class="proj-overlay">
                             <div class="proj-info">
                                 <h3>Simple Calculator</h3>
-                                <p>built a simple calculator using HTML, CSS, and
-                                    JavaScript to perform basic arithmetic operations.</p>
-                                <span class="proj-counter">1 / 3</span>
+                                <p>A simple calculator built with HTML, CSS, and JavaScript to perform basic arithmetic
+                                    operations.</p>
+                                <span class="proj-counter" aria-live="polite">1 / 2</span>
                             </div>
                             <div class="proj-tags">
-                                <span>html</span><span>css</span><span>java script</span>
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
                             </div>
                             <a href="https://shahzaibrazaq9831-design.github.io/simple-calculator/" class="proj-link"
-                                target="_blank">GitHub ↗</a>
+                                target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- project 6 scientific calculator -->
-
-                    <div class="proj-card">
+                    <!-- 08 — Scientific Calculator -->
+                    <article class="proj-card reveal" aria-roledescription="carousel"
+                        aria-label="Scientific Calculator project screenshots">
                         <div class="proj-img-wrap">
                             <div class="proj-img active" style="background-image:url('p6img1.png')"></div>
-                            <div class="proj-img" style="background-image:url('p6img2.png')"></div>
+                            <div class="proj-img" data-bg="p6img2.png"></div>
 
+                            <span class="proj-index" aria-hidden="true">08</span>
 
-                            <button class="proj-nav prev" aria-label="Previous image">‹</button>
-                            <button class="proj-nav next" aria-label="Next image">›</button>
+                            <button class="proj-nav prev" type="button"
+                                aria-label="Previous Scientific Calculator screenshot">‹</button>
+                            <button class="proj-nav next" type="button"
+                                aria-label="Next Scientific Calculator screenshot">›</button>
 
-                            <div class="proj-dots">
-                                <span class="dot active"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </div>
+                            <div class="proj-dots" role="tablist"
+                                aria-label="Scientific Calculator screenshots"></div>
                         </div>
 
                         <div class="proj-overlay">
                             <div class="proj-info">
-                                <h3>scientific calculator</h3>
-                                <p>Built a scientific calculator using HTML, CSS, and JavaScript with support for basic
-                                    arithmetic, trigonometric functions, logarithms, powers, square roots, and a
-                                    responsive user interface.</p>
-                                <span class="proj-counter">1 / 3</span>
+                                <h3>Scientific Calculator</h3>
+                                <p>A scientific calculator with trigonometric functions, logarithms, powers, square
+                                    roots, and a responsive interface.</p>
+                                <span class="proj-counter" aria-live="polite">1 / 2</span>
                             </div>
                             <div class="proj-tags">
-                                <span>html</span><span>css</span><span>java script</span>
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
                             </div>
                             <a href="https://shahzaibrazaq9831-design.github.io/scientific-calculator/"
-                                class="proj-link" target="_blank">GitHub ↗</a>
+                                class="proj-link" target="_blank" rel="noopener noreferrer">Live Demo <span
+                                    aria-hidden="true">↗</span></a>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Card 7 — Alarm system -->
-                    <div class="proj-card">
+                    <!-- 09 — Alarm System -->
+                    <article class="proj-card reveal" aria-roledescription="carousel"
+                        aria-label="Alarm System project screenshots">
                         <div class="proj-img-wrap">
                             <div class="proj-img active" style="background-image:url('p7img1.png')"></div>
-                            <div class="proj-img" style="background-image:url('p7img2.png')"></div>
-                            <div class="proj-img" style="background-image:url('p7img3.png')"></div>
-                            <div class="proj-img" style="background-image:url('p7img4.png')"></div>
+                            <div class="proj-img" data-bg="p7img2.png"></div>
+                            <div class="proj-img" data-bg="p7img3.png"></div>
+                            <div class="proj-img" data-bg="p7img4.png"></div>
+                            <div class="proj-img" data-bg="p7img5.png"></div>
+                            <div class="proj-img" data-bg="p7img6.png"></div>
+                            <div class="proj-img" data-bg="p7img7.png"></div>
 
-                            <button class="proj-nav prev" aria-label="Previous image">‹</button>
-                            <button class="proj-nav next" aria-label="Next image">›</button>
+                            <span class="proj-index" aria-hidden="true">09</span>
 
-                            <div class="proj-dots">
-                                <span class="dot active"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </div>
+                            <button class="proj-nav prev" type="button"
+                                aria-label="Previous Alarm System screenshot">‹</button>
+                            <button class="proj-nav next" type="button"
+                                aria-label="Next Alarm System screenshot">›</button>
+
+                            <div class="proj-dots" role="tablist" aria-label="Alarm System screenshots"></div>
                         </div>
 
                         <div class="proj-overlay">
                             <div class="proj-info">
                                 <h3>Alarm System</h3>
-                                <p>Built a simple alarm clock using HTML, CSS, and JavaScript with features to set,
-                                    edit, and stop alarms, along with real-time clock functionality and a user-friendly
-                                    interface.</p>
-                                <span class="proj-counter">1 / 3</span>
+                                <p>An alarm clock app with a real-time clock, multiple alarms, timer, world clock,
+                                    themes, and custom sounds.</p>
+                                <span class="proj-counter" aria-live="polite">1 / 7</span>
                             </div>
                             <div class="proj-tags">
-                                <span>html</span><span>css</span><span>java script</span>
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
                             </div>
                             <a href="https://shahzaibrazaq9831-design.github.io/alarm-system/" class="proj-link"
-                                target="_blank">GitHub ↗</a>
+                                target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
                         </div>
-                    </div>
+                    </article>
 
-
-                    <!-- Card 8 — Dino game -->
-                    <div class="proj-card">
+                    <!-- 10 — Dino Game -->
+                    <article class="proj-card reveal" aria-roledescription="carousel"
+                        aria-label="Dino Game project screenshots">
                         <div class="proj-img-wrap">
                             <div class="proj-img active" style="background-image:url('p8img1.png')"></div>
-                            <div class="proj-img" style="background-image:url('p8img2.png')"></div>
+                            <div class="proj-img" data-bg="p8img2.png"></div>
 
+                            <span class="proj-index" aria-hidden="true">10</span>
 
-                            <button class="proj-nav prev" aria-label="Previous image">‹</button>
-                            <button class="proj-nav next" aria-label="Next image">›</button>
+                            <button class="proj-nav prev" type="button"
+                                aria-label="Previous Dino Game screenshot">‹</button>
+                            <button class="proj-nav next" type="button"
+                                aria-label="Next Dino Game screenshot">›</button>
 
-                            <div class="proj-dots">
-                                <span class="dot active"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </div>
+                            <div class="proj-dots" role="tablist" aria-label="Dino Game screenshots"></div>
                         </div>
 
                         <div class="proj-overlay">
                             <div class="proj-info">
-                                <h3>Dino game</h3>
-                                <p>Built a simple Dino Runner game using HTML, CSS, and JavaScript with jumping
-                                    mechanics, obstacle detection, score tracking, and game-over functionality.</p>
-                                <span class="proj-counter">1 / 3</span>
+                                <h3>Dino Game</h3>
+                                <p>A Dino Runner game with jumping mechanics, obstacle detection, score tracking, and
+                                    game-over functionality.</p>
+                                <span class="proj-counter" aria-live="polite">1 / 2</span>
                             </div>
                             <div class="proj-tags">
-                                <span>html</span><span>css</span><span>java script</span>
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
                             </div>
                             <a href="https://shahzaibrazaq9831-design.github.io/dino-game/" class="proj-link"
-                                target="_blank">GitHub ↗</a>
+                                target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Card 9 — snack game -->
-                    <div class="proj-card">
+                    <!-- 11 — Snake Game -->
+                    <article class="proj-card reveal" aria-roledescription="carousel"
+                        aria-label="Snake Game project screenshots">
                         <div class="proj-img-wrap">
                             <div class="proj-img active" style="background-image:url('p9img1.png')"></div>
-                            <div class="proj-img" style="background-image:url('p9img2.png')"></div>
-                            <div class="proj-img" style="background-image:url('p9img3.png')"></div>
+                            <div class="proj-img" data-bg="p9img2.png"></div>
+                            <div class="proj-img" data-bg="p9img3.png"></div>
 
+                            <span class="proj-index" aria-hidden="true">11</span>
 
-                            <button class="proj-nav prev" aria-label="Previous image">‹</button>
-                            <button class="proj-nav next" aria-label="Next image">›</button>
+                            <button class="proj-nav prev" type="button"
+                                aria-label="Previous Snake Game screenshot">‹</button>
+                            <button class="proj-nav next" type="button"
+                                aria-label="Next Snake Game screenshot">›</button>
 
-                            <div class="proj-dots">
-                                <span class="dot active"></span>
-                                <span class="dot"></span>
-                                <span class="dot"></span>
-                            </div>
+                            <div class="proj-dots" role="tablist" aria-label="Snake Game screenshots"></div>
                         </div>
 
                         <div class="proj-overlay">
                             <div class="proj-info">
-                                <h3>Snack game</h3>
-                                <p>Built a classic Snake game using HTML, CSS, and JavaScript with keyboard controls,
-                                    score tracking, food collection, collision detection, and game-over functionality.
-                                </p>
-                                <span class="proj-counter">1 / 3</span>
+                                <h3>Snake Game</h3>
+                                <p>A classic Snake game with keyboard controls, score tracking, food collection,
+                                    collision detection, and game-over functionality.</p>
+                                <span class="proj-counter" aria-live="polite">1 / 3</span>
                             </div>
                             <div class="proj-tags">
-                                <span>html</span><span>css</span><span>java script</span>
+                                <span>HTML</span><span>CSS</span><span>JavaScript</span>
                             </div>
                             <a href="https://shahzaibrazaq9831-design.github.io/snack-game/" class="proj-link"
-                                target="_blank">GitHub ↗</a>
+                                target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
                         </div>
-                    </div>
-    </section>
-    <!-- ══ CONTACT ══ -->
-    <section id="contact" class="contact-section">
-        <div class="contact-inner">
-            <div class="sec-header reveal">
-                <h2 class="sec-title-num"><span class="num">05.</span> Get In Touch</h2>
-                <p class="sec-desc">I'm currently open to new opportunities. Whether you have a question or just
-                    want to say hi, I'll get back to you!</p>
-            </div>
-            <div class="contact-cards reveal">
-                <div class="contact-item">
-                    <div class="contact-icon">✉</div>
-                    <div>
-                        <h4>Email</h4>
-                        <a href="mailto:shahzaib@email.com">shahzaib@email.com</a>
-                    </div>
+                    </article>
+
                 </div>
-                <div class="contact-item">
-                    <div class="contact-icon">☎</div>
-                    <div>
-                        <h4>Phone</h4>
-                        <a href="tel:+92300000000">+92 300 0000000</a>
-                    </div>
+
+                <div class="gallery-hint reveal">
+                    <span class="gallery-hint-line" aria-hidden="true"></span>
+                    <span>Drag, swipe, or use the arrow keys to explore</span>
+                    <span class="gallery-hint-line" aria-hidden="true"></span>
                 </div>
             </div>
-            <div class="social-row reveal">
-                <h4>Follow Me</h4>
-                <div class="socials">
-                    <a href="#" target="_blank" class="social-btn" title="GitHub">
-                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                        </svg>
+        </section>
+
+        <!-- ══ CONTACT ══ -->
+        <section id="contact" class="contact-section">
+            <div class="contact-inner">
+                <div class="sec-header reveal">
+                    <h2 class="sec-title-num"><span class="num">05.</span> Get In Touch</h2>
+                    <p class="sec-desc">I'm currently open to new opportunities. Whether you have a question or just
+                        want to say hi, I'll get back to you!</p>
+                </div>
+
+                <div class="contact-cards reveal">
+                    <a class="contact-item" href="mailto:shahzaibrazaq9831@gmail.com">
+                        <span class="contact-icon" aria-hidden="true">✉</span>
+                        <span>
+                            <h4>Email</h4>
+                            <span class="contact-value">shahzaibrazaq9831@gmail.com</span>
+                        </span>
                     </a>
-                    <a href="#" target="_blank" class="social-btn" title="LinkedIn">
-                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                        </svg>
+
+                    <a class="contact-item" href="tel:+923013010345">
+                        <span class="contact-icon" aria-hidden="true">☎</span>
+                        <span>
+                            <h4>Phone</h4>
+                            <span class="contact-value">+92 301 3010345</span>
+                        </span>
                     </a>
                 </div>
+
+                <div class="social-row reveal">
+                    <h4>Follow Me</h4>
+                    <div class="socials">
+                        <a href="https://github.com/shahzaibrazaq9831-design" target="_blank"
+                            rel="noopener noreferrer" class="social-btn" aria-label="GitHub profile">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/shahzaib-razzaq-5911b73b0" target="_blank"
+                            rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn profile">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+                            </svg>
+                        </a>
+                        <a href="https://x.com/shahzaibch9831" target="_blank" rel="noopener noreferrer"
+                            class="social-btn" aria-label="X profile">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+    </main>
 
     <!-- ══ FOOTER ══ -->
     <footer class="footer">
         <div class="footer-inner">
             <div>
-                <a href="#home" class="logo footer-logo"><span class="logo-white">Shahzaib</span>Razzaq</a>
+                <a href="#home" class="logo footer-logo"
+                    aria-label="Shahzaib Razzaq — back to top"><span class="logo-white">Shahzaib</span>Razzaq</a>
                 <p class="footer-tagline">Building exceptional digital experiences with modern React and frontend
                     technologies.</p>
             </div>
             <div class="footer-right">
-                <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
-                <p class="footer-copy">© 2025 Shahzaib Razzaq. All rights reserved.</p>
+                <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
+                <p class="footer-copy">© <span id="year">2026</span> Shahzaib Razzaq. All rights reserved.</p>
             </div>
         </div>
     </footer>
